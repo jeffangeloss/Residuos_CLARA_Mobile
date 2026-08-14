@@ -1,5 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Fotografía del envase. La página 2 del formato oficial de declaración
+         es una tabla de fotos de envase con sus dimensiones, y la cámara del
+         teléfono es la ventaja del móvil sobre el formulario de Google. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+
+    <!-- La cámara no es imprescindible para instalar la app: se puede declarar
+         sin foto, y un dispositivo sin cámara debe poder usarla igualmente. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+
     <application
         android:label="residuos_clara_mobile"
         android:name="${applicationName}"

@@ -45,5 +45,22 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+
+	<!-- Permisos de la fotografía del envase. iOS muestra estos textos al
+	     pedir el permiso, así que explican para qué se usa: un texto vago
+	     hace que la gente lo deniegue, y sin foto la página 2 del formato
+	     oficial de declaración se queda vacía. -->
+	<key>NSCameraUsageDescription</key>
+	<string>CLARA+ usa la cámara para fotografiar el envase del residuo. La fotografía se adjunta a la declaración oficial ante el CSBQR.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>CLARA+ permite adjuntar a la declaración una fotografía del envase que ya tenga en su galería.</string>
+
+	<!-- El backend de desarrollo se sirve por HTTP en la red local. En
+	     producción la API debe ir por HTTPS y esta excepción retirarse. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 </dict>
 </plist>
