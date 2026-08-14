@@ -217,7 +217,10 @@ class AsistenteController extends GetxController {
     if (paso.value > 1) {
       paso.value--;
     } else {
-      Get.back();
+      // Desde el primer paso se sale del asistente. Se usa `volverAtras` y no
+      // `Get.back()` porque al entrar aquí desde la barra inferior la pila
+      // queda vacía y no habría a dónde volver.
+      volverAtras();
     }
   }
 

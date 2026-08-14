@@ -22,10 +22,10 @@ class EtiquetaPage extends StatelessWidget {
     final sesion = SesionService.to;
 
     return Scaffold(
-      appBar: Encabezado(
+      appBar: const Encabezado(
         titulo: 'Etiqueta del residuo',
         marca: 'Formato 10 × 15 cm',
-        alVolver: Get.back,
+        alVolver: volverAtras,
       ),
       bottomNavigationBar: const NavegacionInferior(rutaActual: Rutas.etiqueta),
       body: Obx(() {

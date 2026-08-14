@@ -25,6 +25,20 @@ abstract class Rutas {
   static const etiqueta = '/etiqueta';
 }
 
+/// Vuelve a la pantalla anterior, o a [alternativa] si no hay ninguna.
+///
+/// La barra inferior navega con `Get.offAllNamed`, que vacía la pila: al entrar
+/// a una pantalla desde ahí no queda nada que desapilar y `Get.back()` no hace
+/// nada. Sin este respaldo, el botón "Atrás" del asistente no respondía y la
+/// pantalla quedaba sin salida.
+void volverAtras({String alternativa = Rutas.visita}) {
+  if (Get.key.currentState?.canPop() ?? false) {
+    Get.back();
+  } else {
+    Get.offAllNamed(alternativa);
+  }
+}
+
 /// Cada pantalla con su binding, como en `ULima_Frontend_IS2`: el controlador
 /// se construye al entrar y se libera al salir, sin instanciarlo a mano.
 abstract class Paginas {

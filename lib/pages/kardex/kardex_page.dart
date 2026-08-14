@@ -18,7 +18,7 @@ class KardexPage extends GetView<KardexController> {
       appBar: Encabezado(
         titulo: 'Kardex del residuo',
         marca: controller.residuo?.codigoFormato,
-        alVolver: Get.back,
+        alVolver: volverAtras,
       ),
       bottomNavigationBar: const NavegacionInferior(rutaActual: Rutas.kardex),
       body: Obx(() {
